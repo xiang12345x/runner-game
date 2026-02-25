@@ -82,14 +82,14 @@ function loadHighScore() {
   const savedHighScore = localStorage.getItem('highScore');
   if (savedHighScore) {
     gameState.highScore = parseInt(savedHighScore);
-    highScoreElement.textContent = gameState.highScore;
+    highScoreElement.textContent = gameState.highScore.toFixed(1);
   }
 }
 
 // 保存最高分
 function saveHighScore() {
   if (gameState.score > gameState.highScore) {
-    gameState.highScore = gameState.score;
+    gameState.highScore = gameState.score.toFixed(1);
     highScoreElement.textContent = gameState.highScore;
     localStorage.setItem('highScore', gameState.highScore.toString());
   }
@@ -155,7 +155,7 @@ function gameOver() {
   saveHighScore();
 
   // 更新UI
-  finalScoreElement.textContent = gameState.score.toFixed(2);
+  finalScoreElement.textContent = gameState.score.toFixed(1);
   gameOverScreen.style.display = 'block';
   startBtn.disabled = false;
   pauseBtn.disabled = true;
